@@ -3561,8 +3561,8 @@
   <!-- SCRIPT LOGIC -->
   <script src="traffic-flood.js?v=320"></script>
     <script>
-    const APP_BUILD = 410;
-    const APP_VERSION = '1.10.243';
+    const APP_BUILD = 411;
+    const APP_VERSION = '1.10.244';
 
     function stopHeaderSearchPulse() {
       const locBtn = document.getElementById('headerLocationBtn');
@@ -13867,13 +13867,7 @@ function joinSpacedLetters(text) {
     });
 
     function openMill3dView() {
-      const url = 'https://nexusranger.github.io/mill-view/?live=1';
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      if (!isStandalone) {
-        const win = window.open(url, '_blank', 'noopener,noreferrer');
-        if (win) return;
-      }
-      window.location.href = url;
+      window.location.href = 'https://nexusranger.github.io/mill-view/?live=1';
     }
 
     function updateLocationHeader() {
