@@ -1241,8 +1241,8 @@
         display: flex !important;
         align-items: center !important;
         gap: 6px !important;
-        flex-wrap: nowrap !important;
-        overflow-x: auto !important;
+        flex-wrap: wrap !important;
+        overflow-x: visible !important;
       }
       header > div:last-child {
         width: 100% !important;
@@ -1667,7 +1667,7 @@
             <span id="headerLocationText" class="inline-block whitespace-nowrap">Dunkirk Mills</span>
           </button>
         </div>
-        <div class="header-actions-group flex items-center gap-1.5 flex-shrink-0">
+        <div class="header-actions-group flex flex-wrap items-center gap-1.5 min-w-0">
           <button id="headerLocationBtn" tabindex="0" onclick="openLocationModal()" onpointerdown="stopHeaderSearchPulse()" title="Search or change location (Press OK)" class="header-search-pulse tv-focus-amber text-xs font-semibold px-2.5 py-1 rounded-xl bg-gradient-to-r from-sky-500/25 via-indigo-500/20 to-sky-500/15 text-sky-200 hover:text-white border border-sky-400/40 hover:border-sky-300/70 shadow-[0_0_12px_rgba(56,189,248,0.2)] hover:shadow-[0_0_16px_rgba(56,189,248,0.35)] transition flex items-center gap-1.5 flex-shrink-0 whitespace-nowrap focus:outline-none cursor-pointer">
             <span class="text-[16px] sm:text-[17px] leading-none inline-flex items-center flex-shrink-0 select-none">🔍</span>
             <span id="headerSearchPrefix" class="font-bold text-sky-300">Search</span>
@@ -1687,6 +1687,10 @@
               </svg>
             </div>
             <span>Map</span>
+          </button>
+          <button id="headerMill3dBtn" tabindex="0" onclick="openMill3dView()" title="Open Dunkirk Mills 3D View (Press OK)" class="hidden tv-focus-amber text-xs font-semibold px-2.5 py-1 rounded-xl bg-gradient-to-r from-indigo-500/25 via-purple-500/20 to-indigo-500/15 text-indigo-200 hover:text-white border border-indigo-400/40 hover:border-indigo-300/70 shadow-[0_0_12px_rgba(129,140,248,0.2)] hover:shadow-[0_0_16px_rgba(129,140,248,0.35)] transition items-center gap-1.5 flex-shrink-0 whitespace-nowrap focus:outline-none cursor-pointer" aria-label="3D View">
+            <span class="text-xs leading-none">🏛️</span>
+            <span>3D View</span>
           </button>
         </div>
       </div>
@@ -3557,8 +3561,8 @@
   <!-- SCRIPT LOGIC -->
   <script src="traffic-flood.js?v=320"></script>
     <script>
-    const APP_BUILD = 408;
-    const APP_VERSION = '1.10.241-dev';
+    const APP_BUILD = 409;
+    const APP_VERSION = '1.10.242-dev';
 
     function stopHeaderSearchPulse() {
       const locBtn = document.getElementById('headerLocationBtn');
@@ -4058,6 +4062,7 @@
         document.getElementById('headerLocationBtn'),
         document.getElementById('gpsHeaderBtn'),
         (typeof isMapUnlocked === 'function' && isMapUnlocked()) ? document.getElementById('headerGlobeBtn') : null,
+        document.getElementById('headerMill3dBtn'),
         document.getElementById('zoomOutBtn'),
         document.getElementById('zoomInBtn'),
         document.getElementById('fullscreenBtn'),
@@ -4354,9 +4359,6 @@
         }
         return localStorage.getItem('ambient_admin_unlocked') === 'true';
       } catch (_) {
-        return false;
-      }
-    } catch (_) {
         return false;
       }
     }
@@ -13864,6 +13866,16 @@ function joinSpacedLetters(text) {
       }, 100);
     });
 
+    function openMill3dView() {
+      const url = 'https://nexusranger.github.io/mill-view/';
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (!isStandalone) {
+        const win = window.open(url, '_blank', 'noopener,noreferrer');
+        if (win) return;
+      }
+      window.location.href = url;
+    }
+
     function updateLocationHeader() {
       if (CURRENT_LOCATION && CURRENT_LOCATION.name) {
         const checkName = String(CURRENT_LOCATION.name).trim().toLowerCase();
@@ -13917,6 +13929,14 @@ function joinSpacedLetters(text) {
             badgeEl.className = 'hidden';
           }
         }
+      }
+      const mill3dBtn = document.getElementById('headerMill3dBtn');
+      if (mill3dBtn) {
+        const locTitleNorm = String((CURRENT_LOCATION && CURRENT_LOCATION.name) || '').trim().toLowerCase();
+        const pcNorm = String((CURRENT_LOCATION && CURRENT_LOCATION.postcode) || '').trim().toUpperCase().replace(/\s+/g, '');
+        const showMill3d = (locTitleNorm === 'dunkirk mills') && (pcNorm === 'GL55HH' || pcNorm === 'GL5');
+        mill3dBtn.classList.toggle('hidden', !showMill3d);
+        mill3dBtn.classList.toggle('flex', showMill3d);
       }
       const coordsEl = document.getElementById('headerCoords');
       if (coordsEl) coordsEl.textContent = CURRENT_LOCATION.desc;
