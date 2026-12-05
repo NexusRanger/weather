@@ -250,6 +250,14 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-4">
+            <!-- App -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[11px] text-slate-500 uppercase tracking-wider font-semibold mr-1">App</span>
+              <button data-filter="app" data-value="all" class="pill-btn pill-active px-2.5 py-1 rounded-lg border text-xs font-medium cursor-pointer">All Apps</button>
+              <button data-filter="app" data-value="weather" class="pill-btn pill-idle px-2.5 py-1 rounded-lg border text-xs font-medium cursor-pointer">Weather</button>
+              <button data-filter="app" data-value="mill-view" class="pill-btn pill-idle px-2.5 py-1 rounded-lg border text-xs font-medium cursor-pointer">3D Mill</button>
+            </div>
+
             <!-- Audience -->
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-[11px] text-slate-500 uppercase tracking-wider font-semibold mr-1">Audience</span>
@@ -262,7 +270,6 @@
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-[11px] text-slate-500 uppercase tracking-wider font-semibold mr-1">Env</span>
               <button data-filter="env" data-value="live" class="pill-btn pill-active px-2.5 py-1 rounded-lg border text-xs font-mono cursor-pointer">Live</button>
-              <button data-filter="env" data-value="mill-view" class="pill-btn pill-idle px-2.5 py-1 rounded-lg border text-xs font-mono cursor-pointer">3D Mill</button>
               <button data-filter="env" data-value="dev" class="pill-btn pill-idle px-2.5 py-1 rounded-lg border text-xs font-mono cursor-pointer">Dev</button>
               <button data-filter="env" data-value="local" class="pill-btn pill-idle px-2.5 py-1 rounded-lg border text-xs font-mono cursor-pointer">Local</button>
               <button data-filter="env" data-value="all" class="pill-btn pill-idle px-2.5 py-1 rounded-lg border text-xs font-mono cursor-pointer">All</button>
@@ -276,6 +283,61 @@
 
       <!-- Smart Status / Setup Banner -->
       <div id="statusBanner" class="hidden glass-card rounded-2xl p-4 border border-amber-400/30 bg-amber-500/5"></div>
+
+      <!-- Views by App Comparison Strip -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <button id="appCardWeather" type="button" onclick="toggleAppCard('weather')" class="glass-card rounded-2xl p-4 text-left transition border border-white/10 hover:border-sky-400/45 cursor-pointer space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🌤️</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-200">Weather Dashboard</span>
+            </div>
+            <span id="appWeatherShare" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300">0% of views</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-4 flex-wrap">
+            <div>
+              <span id="appWeatherPeriodVisits" class="text-2xl font-extrabold text-white font-mono">0</span>
+              <span class="text-xs text-slate-400 ml-1">views</span>
+              <span class="text-xs text-slate-500 mx-1.5">&bull;</span>
+              <span id="appWeatherPeriodUnique" class="text-sm font-bold text-slate-200 font-mono">0</span>
+              <span class="text-xs text-slate-400 ml-1">visitors</span>
+            </div>
+            <div class="text-xs text-slate-400">
+              Today: <span id="appWeatherTodayVisits" class="text-slate-200 font-mono font-semibold">0</span> views
+              (<span id="appWeatherTodayUnique" class="text-slate-300 font-mono">0</span> visitors)
+            </div>
+          </div>
+          <div class="h-1.5 w-full rounded-full bg-white/5 overflow-hidden">
+            <div id="appWeatherBar" class="h-full rounded-full bg-sky-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </button>
+
+        <button id="appCardMill" type="button" onclick="toggleAppCard('mill-view')" class="glass-card rounded-2xl p-4 text-left transition border border-white/10 hover:border-emerald-400/45 cursor-pointer space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🏚️</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-200">3D Mill View</span>
+            </div>
+            <span id="appMillShare" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">0% of views</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-4 flex-wrap">
+            <div>
+              <span id="appMillPeriodVisits" class="text-2xl font-extrabold text-white font-mono">0</span>
+              <span class="text-xs text-slate-400 ml-1">views</span>
+              <span class="text-xs text-slate-500 mx-1.5">&bull;</span>
+              <span id="appMillPeriodUnique" class="text-sm font-bold text-slate-200 font-mono">0</span>
+              <span class="text-xs text-slate-400 ml-1">visitors</span>
+            </div>
+            <div class="text-xs text-slate-400">
+              Today: <span id="appMillTodayVisits" class="text-slate-200 font-mono font-semibold">0</span> views
+              (<span id="appMillTodayUnique" class="text-slate-300 font-mono">0</span> visitors)
+            </div>
+          </div>
+          <div class="h-1.5 w-full rounded-full bg-white/5 overflow-hidden">
+            <div id="appMillBar" class="h-full rounded-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </button>
+      </section>
 
       <!-- KPI Summary Strip (6 Cards) -->
       <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
@@ -711,6 +773,7 @@
         user: null,
         filters: {
           range: '30d',
+          app: 'all',
           audience: 'external',
           env: 'live'
         },
@@ -1055,9 +1118,23 @@
         return true;
       }
 
+      function isMillViewSession(s) {
+        return (s.env || '') === 'mill-view' || (s.app_version || '') === 'mill-view';
+      }
+
+      function matchesApp(s) {
+        if (state.filters.app === 'all') return true;
+        const isMill = isMillViewSession(s);
+        return state.filters.app === 'mill-view' ? isMill : !isMill;
+      }
+
       function matchesEnv(s) {
         if (state.filters.env === 'all') return true;
-        return (s.env || 'live') === state.filters.env;
+        const env = s.env || 'live';
+        if (state.filters.env === 'live') {
+          return env === 'live' || env === 'mill-view';
+        }
+        return env === state.filters.env;
       }
 
       function showStatusBanner(kind, htmlContent) {
@@ -1183,6 +1260,62 @@
         return keys;
       }
 
+      function renderAppBreakdown(periodStartMs) {
+        const todayKey = toLocalDayKey(new Date());
+        const baseSessions = state.allSessions.filter(
+          (s) => matchesAudience(s) && matchesEnv(s)
+        );
+        const periodBase = baseSessions.filter(
+          (s) => new Date(s.started_at).getTime() >= periodStartMs
+        );
+
+        const weatherPeriod = [];
+        const millPeriod = [];
+        periodBase.forEach((s) => {
+          if (isMillViewSession(s)) millPeriod.push(s);
+          else weatherPeriod.push(s);
+        });
+
+        const weatherToday = baseSessions.filter(
+          (s) => !isMillViewSession(s) && toLocalDayKey(s.started_at) === todayKey
+        );
+        const millToday = baseSessions.filter(
+          (s) => isMillViewSession(s) && toLocalDayKey(s.started_at) === todayKey
+        );
+
+        const totalPeriodViews = periodBase.length;
+        const weatherPct = totalPeriodViews > 0 ? Math.round((weatherPeriod.length / totalPeriodViews) * 100) : 0;
+        const millPct = totalPeriodViews > 0 ? Math.round((millPeriod.length / totalPeriodViews) * 100) : 0;
+
+        $('appWeatherPeriodVisits').textContent = String(weatherPeriod.length);
+        $('appWeatherPeriodUnique').textContent = String(new Set(weatherPeriod.map((s) => s.visitor_id)).size);
+        $('appWeatherTodayVisits').textContent = String(weatherToday.length);
+        $('appWeatherTodayUnique').textContent = String(new Set(weatherToday.map((s) => s.visitor_id)).size);
+        $('appWeatherShare').textContent = `${weatherPct}% of views`;
+        $('appWeatherBar').style.width = `${weatherPct}%`;
+
+        $('appMillPeriodVisits').textContent = String(millPeriod.length);
+        $('appMillPeriodUnique').textContent = String(new Set(millPeriod.map((s) => s.visitor_id)).size);
+        $('appMillTodayVisits').textContent = String(millToday.length);
+        $('appMillTodayUnique').textContent = String(new Set(millToday.map((s) => s.visitor_id)).size);
+        $('appMillShare').textContent = `${millPct}% of views`;
+        $('appMillBar').style.width = `${millPct}%`;
+
+        const wCard = $('appCardWeather');
+        const mCard = $('appCardMill');
+        wCard.classList.toggle('ring-2', state.filters.app === 'weather');
+        wCard.classList.toggle('ring-sky-400/70', state.filters.app === 'weather');
+        wCard.classList.toggle('opacity-60', state.filters.app === 'mill-view');
+
+        mCard.classList.toggle('ring-2', state.filters.app === 'mill-view');
+        mCard.classList.toggle('ring-emerald-400/70', state.filters.app === 'mill-view');
+        mCard.classList.toggle('opacity-60', state.filters.app === 'weather');
+      }
+
+      window.toggleAppCard = function (appVal) {
+        setFilter('app', state.filters.app === appVal ? 'all' : appVal);
+      };
+
       // ------------------------------------------------------------------
       // Main Render Pipeline
       // ------------------------------------------------------------------
@@ -1192,8 +1325,15 @@
         const periodStartMs = days > 0 ? nowMs - days * 86400000 : 0;
         const prevStartMs = days > 0 ? nowMs - days * 2 * 86400000 : 0;
 
+        renderAppBreakdown(periodStartMs);
+
+        const sessionById = new Map();
+        state.allSessions.forEach((s) => {
+          if (s.session_id) sessionById.set(s.session_id, s);
+        });
+
         const envAudienceSessions = state.allSessions.filter(
-          (s) => matchesAudience(s) && matchesEnv(s)
+          (s) => matchesAudience(s) && matchesEnv(s) && matchesApp(s)
         );
 
         // Track each visitor's earliest seen timestamp across envAudienceSessions
@@ -1216,6 +1356,8 @@
 
         const periodEvents = state.allEvents.filter((ev) => {
           if (!matchesAudience(ev) || !matchesEnv(ev)) return false;
+          const parentSession = ev.session_id ? sessionById.get(ev.session_id) : null;
+          if (!matchesApp(parentSession || ev)) return false;
           return new Date(ev.created_at).getTime() >= periodStartMs;
         });
 
