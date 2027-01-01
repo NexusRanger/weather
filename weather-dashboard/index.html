@@ -3561,8 +3561,8 @@
   <!-- SCRIPT LOGIC -->
   <script src="traffic-flood.js?v=320"></script>
     <script>
-    const APP_BUILD = 414;
-    const APP_VERSION = '1.10.247';
+    const APP_BUILD = 415;
+    const APP_VERSION = '1.10.248';
 
     function stopHeaderSearchPulse() {
       const locBtn = document.getElementById('headerLocationBtn');
@@ -14182,6 +14182,7 @@ function joinSpacedLetters(text) {
       setTimeout(() => adjustScale(0), 10);
     }
 
+    const SNOW_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" style="width:1.25em;height:1.2em;display:inline-block;vertical-align:-0.18em;filter:drop-shadow(0 0 3px rgba(56,189,248,0.55))" aria-label="Snow"><path d="M6.5 13.5h11a3.6 3.6 0 0 0 .5-7.16A4.8 4.8 0 0 0 8.6 4.9 3.8 3.8 0 0 0 6.5 13.5z" fill="#cbd5e1" stroke="#f8fafc" stroke-width="0.7"/><g stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="10.8" x2="12" y2="22.4"/><line x1="6.98" y1="13.7" x2="17.02" y2="19.5"/><line x1="17.02" y1="13.7" x2="6.98" y2="19.5"/></g><g stroke="#ffffff" stroke-width="1.15" stroke-linecap="round"><line x1="12" y1="11.2" x2="12" y2="22"/><line x1="7.3" y1="13.9" x2="16.7" y2="19.3"/><line x1="16.7" y1="13.9" x2="7.3" y2="19.3"/><path d="M10.6 12.6L12 11.4l1.4 1.2M10.6 20.6L12 21.8l1.4-1.2" fill="none"/></g><circle cx="12" cy="16.6" r="1.3" fill="#e0f2fe"/></svg>';
     const WEATHER_CODES = {
       0: { desc: 'Clear Sky', iconDay: '☀️', iconNight: '🌙' },
       1: { desc: 'Mainly Clear', iconDay: '🌤️', iconNight: '🌙' },
@@ -14199,15 +14200,15 @@ function joinSpacedLetters(text) {
       65: { desc: 'Heavy Rain', iconDay: '🌧️', iconNight: '🌧️' },
       66: { desc: 'Freezing Rain', iconDay: '🌨️', iconNight: '🌨️' },
       67: { desc: 'Heavy Freezing Rain', iconDay: '🌨️', iconNight: '🌨️' },
-      71: { desc: 'Slight Snow', iconDay: '🌨️', iconNight: '🌨️' },
-      73: { desc: 'Moderate Snow', iconDay: '🌨️', iconNight: '🌨️' },
-      75: { desc: 'Heavy Snow', iconDay: '🌨️', iconNight: '🌨️' },
-      77: { desc: 'Snow Grains', iconDay: '🌨️', iconNight: '🌨️' },
+      71: { desc: 'Slight Snow', iconDay: SNOW_ICON_SVG, iconNight: SNOW_ICON_SVG },
+      73: { desc: 'Moderate Snow', iconDay: SNOW_ICON_SVG, iconNight: SNOW_ICON_SVG },
+      75: { desc: 'Heavy Snow', iconDay: SNOW_ICON_SVG, iconNight: SNOW_ICON_SVG },
+      77: { desc: 'Snow Grains', iconDay: SNOW_ICON_SVG, iconNight: SNOW_ICON_SVG },
       80: { desc: 'Light Showers', iconDay: '🌦️', iconNight: '🌧️' },
       81: { desc: 'Passing Showers', iconDay: '🌧️', iconNight: '🌧️' },
       82: { desc: 'Heavy Showers', iconDay: '⛈️', iconNight: '⛈️' },
-      85: { desc: 'Snow Showers', iconDay: '🌨️', iconNight: '🌨️' },
-      86: { desc: 'Heavy Snow Showers', iconDay: '🌨️', iconNight: '🌨️' },
+      85: { desc: 'Snow Showers', iconDay: SNOW_ICON_SVG, iconNight: SNOW_ICON_SVG },
+      86: { desc: 'Heavy Snow Showers', iconDay: SNOW_ICON_SVG, iconNight: SNOW_ICON_SVG },
       95: { desc: 'Thunderstorm', iconDay: '⛈️', iconNight: '⛈️' },
       96: { desc: 'Thunder & Hail', iconDay: '⛈️', iconNight: '⛈️' },
       99: { desc: 'Severe Hailstorm', iconDay: '⛈️', iconNight: '⛈️' }
@@ -15407,7 +15408,7 @@ function joinSpacedLetters(text) {
 
       document.getElementById('todayRange').textContent = `▲ ${Math.round(daily.temperature_2m_max[0])}°  ▼ ${Math.round(daily.temperature_2m_min[0])}°`;
       
-      document.getElementById('weatherIconLg').textContent = weatherInfo.icon;
+      document.getElementById('weatherIconLg').innerHTML = weatherInfo.icon;
       document.getElementById('weatherDesc').textContent = weatherInfo.desc;
       checkWeatherDescScroll();
 
@@ -18401,7 +18402,7 @@ function joinSpacedLetters(text) {
       const minIcon = document.getElementById('minimalWeatherIcon');
       const curIconEl = document.getElementById('weatherIconLg');
       if (minIcon && curIconEl) {
-        minIcon.textContent = curIconEl.textContent;
+        minIcon.innerHTML = curIconEl.innerHTML;
       }
 
       const minDesc = document.getElementById('minimalWeatherDesc');
